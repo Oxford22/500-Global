@@ -48,7 +48,7 @@ function Tip({ children, text }) {
   );
 }
 
-const NAV = [["hero", "Top"], ["fluency", "Fluency"], ["stones", "5 Stones"], ["map", "Stack"], ["venn", "Venn"], ["thesis", "Thesis"], ["matchups", "Matchups"], ["timeline", "Timeline"], ["video", "Video"], ["appendix", "Appendix"]];
+const NAV = [["hero", "Top"], ["fluency", "Fluency"], ["shift", "Shift"], ["stones", "5 Stones"], ["map", "Stack"], ["venn", "Venn"], ["thesis", "Thesis"], ["matchups", "Matchups"], ["timeline", "Timeline"], ["video", "Video"], ["questions", "Questions"], ["appendix", "Appendix"]];
 
 function Nav() {
   const [pct, setPct] = useState(0);
@@ -100,7 +100,7 @@ function Hero() {
       <div style={{ position: "absolute", top: "10%", right: "-5%", width: 500, height: 500, borderRadius: "50%", background: "radial-gradient(circle,rgba(37,99,235,.06),transparent 70%)", pointerEvents: "none" }} />
       <FadeIn delay={100}><div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 3, color: "var(--al)", marginBottom: 20 }}>500 Global — Investment Associate Assessment</div></FadeIn>
       <FadeIn delay={300}><h1 className="ht" style={{ fontFamily: "var(--serif)", fontSize: 52, lineHeight: 1.08, color: "var(--ink)", maxWidth: 900, letterSpacing: -2 }}>Vertical AI Agents: The <em style={{ fontStyle: "italic", color: "var(--accent)" }}>{typed}<span style={{ animation: typed.length < full.length ? "pulse 1s infinite" : "none", borderRight: typed.length < full.length ? "2px solid var(--accent)" : "none" }} /></em> Beneath the $50B Opportunity</h1></FadeIn>
-      <FadeIn delay={500}><p style={{ fontSize: 18, color: "var(--gray)", maxWidth: 620, marginTop: 28, lineHeight: 1.75, fontWeight: 300 }}>A Seed-stage thesis on why the primitives that let agents act — identity, payments, governance — are the highest-conviction bet in the agentic economy.</p></FadeIn>
+      <FadeIn delay={500}><p style={{ fontSize: 18, color: "var(--gray)", maxWidth: 620, marginTop: 28, lineHeight: 1.75, fontWeight: 300 }}>A Seed-stage thesis on the three missing primitives — communication, payments, governance — that agents need to act autonomously.</p></FadeIn>
       <FadeIn delay={700}>
         <div style={{ display: "flex", gap: 32, marginTop: 44, flexWrap: "wrap" }}>
           {[["Market 2025", "$7.8B", "var(--al)"], ["By 2030", "$52.6B", "var(--purple)"], ["CAGR", "41%", "var(--green)"], ["Agentic Commerce", "$1.7T TAM", "var(--red)"]].map(([l, v, c]) => (
@@ -197,6 +197,35 @@ function Pipeline() {
           ))}
         </div>
       </div>
+    </div>
+  );
+}
+
+const SHIFT_CARDS = [
+  { title: "From SaaS to Labor Replacement", icon: "\u{1F4B0}", color: "#2563eb", text: "AI agents don\u2019t sell software seats, they sell labor outcomes. A $400/hr associate\u2019s work becomes a $0.04 API call. The market isn\u2019t software ($450B) \u2014 it\u2019s labor ($10.5T knowledge work). 23x TAM expansion.", stat: "23x", statLabel: "TAM expansion" },
+  { title: "The Diffusion Lag", icon: "\u26A1", color: "#7c3aed", text: "Model providers keep resetting the bar. Every 6 months, what was cutting-edge becomes commodity. Application builders can\u2019t cement moats. Infrastructure that abstracts away model churn is the durable layer. This is why we invest in primitives, not applications.", stat: "6mo", statLabel: "Commodity cycle" },
+  { title: "Scaling Laws Hold", icon: "\u{1F4C8}", color: "#0a8754", text: "Inference costs dropping 10x/year. Context windows: 4K \u2192 2M tokens. 46% of code now AI-generated. The exponential function continues. If scaling laws hold, everything else follows \u2014 the only question is timing, not direction.", stat: "10x", statLabel: "Cost drop/year" },
+];
+
+function TechnicalShift() {
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16 }} className="rg">
+      {SHIFT_CARDS.map((card, i) => (
+        <FadeIn key={i} delay={i * 120}>
+          <div style={{ background: "#fff", borderRadius: 16, padding: 28, border: "1px solid #e5e7eb", position: "relative", overflow: "hidden", transition: "all .3s", cursor: "default", height: "100%" }} onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-4px)"; e.currentTarget.style.boxShadow = `0 12px 40px ${card.color}12`; }} onMouseLeave={e => { e.currentTarget.style.transform = "none"; e.currentTarget.style.boxShadow = "none"; }}>
+            <div style={{ position: "absolute", top: 16, right: 20, fontSize: 36, opacity: 0.08 }}>{card.icon}</div>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
+              <div style={{ width: 36, height: 36, borderRadius: 10, background: `${card.color}10`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18 }}>{card.icon}</div>
+              <h4 style={{ fontFamily: "var(--serif)", fontSize: 17, color: "var(--ink)", lineHeight: 1.3 }}>{card.title}</h4>
+            </div>
+            <p style={{ fontSize: 13, color: "var(--gray)", lineHeight: 1.75, marginBottom: 18 }}>{card.text}</p>
+            <div style={{ borderTop: "1px solid #f1f5f9", paddingTop: 14, display: "flex", alignItems: "baseline", gap: 8 }}>
+              <span style={{ fontFamily: "var(--mono)", fontSize: 26, fontWeight: 700, color: card.color }}>{card.stat}</span>
+              <span style={{ fontSize: 11, color: "var(--gl)", textTransform: "uppercase", letterSpacing: 1 }}>{card.statLabel}</span>
+            </div>
+          </div>
+        </FadeIn>
+      ))}
     </div>
   );
 }
@@ -373,10 +402,12 @@ function BarChart({ data, maxVal }) {
   );
 }
 
+const PICKS_FRAME = "Agents need to communicate (Agentmail), pay (Skyfire), and be governed (Wayfound). These are the three missing primitives.";
+
 const MU = [
-  { s: "Skyfire", i: "Stripe", a: "Agent Payments", sa: ["Agent-native day one", "KYA identity protocol", "USDC instant settlement", "Open protocol"], ia: ["Massive merchant network", "Developer trust", "Could build as feature", "Invested in C&C"], v: "Skyfire wins if agents need specialized rails. Stripe wins if general APIs suffice." },
-  { s: "Wayfound", i: "LangSmith", a: "Agent Governance", sa: ["Business-user UI", "Cross-client benchmarking", "Guardian agent paradigm", "Salesforce integration"], ia: ["Developer adoption", "Full observability", "LangChain ecosystem", "Open source"], v: "Wayfound wins enterprise buyer persona \u2014 CIOs need dashboards, not debugging tools." },
-  { s: "Circuit & Chisel", i: "Google UCP", a: "Agentic Commerce", sa: ["Stripe + Cloudflare backing", "Sub-cent micropayments", "Nested agent delegation", "Crypto-native speed"], ia: ["20+ retail partners", "MC/Visa endorsement", "Massive distribution", "A2A integration"], v: "Google has distribution but ATXP technically superior for agent-to-agent. Both likely coexist." },
+  { s: "Agentmail", i: "SendGrid/Twilio", a: "Agent Communication", sa: ["Agent-to-human & agent-to-agent via email", "Universal wedge \u2014 every workflow touches email", "Infrastructure primitive, not application layer", "Growing integration count across agent frameworks"], ia: ["Massive existing email infrastructure", "Enterprise trust and compliance", "Could add agent features incrementally", "Established API developer ecosystem"], v: "Agentmail wins if agents need purpose-built communication primitives. Key risk: email may be displaced by agent-native protocols. Watch integration count and framework adoption as proof signals." },
+  { s: "Skyfire", i: "Stripe", a: "Agent Payments", sa: ["Agent-native day one", "KYA (Know Your Agent) identity \u2014 regulatory inevitability", "USDC instant settlement", "First-mover in agent payment rails"], ia: ["Massive merchant network", "Developer trust", "Could build as feature", "Invested in C&C"], v: "Skyfire wins if agents need specialized rails with identity verification. KYA is the regulatory inevitability angle \u2014 as agent transaction volume grows, \u2018Know Your Agent\u2019 becomes mandatory, and Skyfire builds it first." },
+  { s: "Wayfound", i: "LangSmith", a: "Agent Governance", sa: ["Business-user UI for CIOs, not devs", "Cross-client benchmarking = unique data moat", "Guardian agent paradigm", "Salesforce integration"], ia: ["Developer adoption", "Full observability", "LangChain ecosystem", "Open source"], v: "Wayfound wins the enterprise buyer persona \u2014 CIOs need dashboards, not debugging tools. Cross-client benchmarking creates a data moat that compounds with each deployment." },
 ];
 
 function MatchupsSection() {
@@ -384,6 +415,9 @@ function MatchupsSection() {
   const m = MU[a];
   return (
     <div>
+      <div style={{ background: "linear-gradient(135deg,#f0f9ff,#ede9fe,#fef3c7)", borderRadius: 14, padding: "18px 24px", marginBottom: 24, border: "1px solid #e0e7ff" }}>
+        <p style={{ fontSize: 14, color: "#1e293b", lineHeight: 1.7, fontStyle: "italic", textAlign: "center" }}>{"\u2605"} {PICKS_FRAME}</p>
+      </div>
       <div style={{ display: "flex", gap: 8, marginBottom: 24, flexWrap: "wrap" }}>
         {MU.map((mu, i) => (
           <button key={i} onClick={() => setA(i)} style={{ padding: "10px 20px", borderRadius: 100, border: a === i ? "2px solid var(--ink)" : "2px solid #e5e7eb", background: a === i ? "var(--ink)" : "#fff", color: a === i ? "#fff" : "#374151", fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "all .25s" }}>{mu.s} vs {mu.i}</button>
@@ -447,6 +481,51 @@ function TimelineSection() {
   );
 }
 
+const OPEN_QUESTIONS = [
+  { q: "At what transaction volume do agent-specific payment rails become necessary vs. existing Stripe/PayPal APIs?", ask: "Skyfire CEO, Stripe PM", why: "Determines if this is a new category or a feature" },
+  { q: "How do enterprises actually measure ROI on agent deployments today? What\u2019s the decision-making unit?", ask: "CIO at Fortune 500 deploying agents", why: "Determines if the buying motion exists at scale" },
+  { q: "Will agent-to-agent communication converge on one protocol (MCP/A2A) or fragment like messaging did?", ask: "Anthropic MCP team, Google A2A lead", why: "Protocol fragmentation = infrastructure opportunity, convergence = winner-take-all" },
+  { q: "What happens to agent infrastructure companies when foundation model providers build these primitives natively?", ask: "Vertical agent founders (Harvey, Sierra)", why: "The Stripe-builds-it risk, need to understand switching costs" },
+  { q: "How are seed-stage AI infra companies thinking about gross margin expansion from 50-70% toward SaaS-like 80%+?", ask: "The founders themselves", why: "Determines long-term business model viability" },
+];
+
+function OpenQuestionsSection() {
+  const [expanded, setExpanded] = useState(null);
+  const colors = ["#2563eb", "#7c3aed", "#b8860b", "#dc2626", "#0a8754"];
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+      {OPEN_QUESTIONS.map((oq, i) => (
+        <FadeIn key={i} delay={i * 80}>
+          <div
+            onClick={() => setExpanded(expanded === i ? null : i)}
+            style={{ background: "#fff", borderRadius: 14, padding: "20px 24px", border: expanded === i ? `2px solid ${colors[i]}` : "1px solid #e5e7eb", cursor: "pointer", transition: "all .3s", boxShadow: expanded === i ? `0 8px 30px ${colors[i]}10` : "0 1px 4px rgba(0,0,0,.02)" }}
+          >
+            <div style={{ display: "flex", alignItems: "flex-start", gap: 16 }}>
+              <div style={{ width: 32, height: 32, borderRadius: 8, background: `${colors[i]}10`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--mono)", fontSize: 14, fontWeight: 700, color: colors[i], flexShrink: 0 }}>{i + 1}</div>
+              <div style={{ flex: 1 }}>
+                <p style={{ fontSize: 15, fontWeight: 600, color: "var(--ink)", lineHeight: 1.6 }}>{oq.q}</p>
+                {expanded === i && (
+                  <div style={{ marginTop: 14, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, animation: "fadeUp .3s ease" }} className="rg">
+                    <div style={{ background: "#f8fafc", borderRadius: 10, padding: 14 }}>
+                      <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1, color: colors[i], marginBottom: 6 }}>Who to ask</div>
+                      <p style={{ fontSize: 13, color: "#374151", lineHeight: 1.6 }}>{oq.ask}</p>
+                    </div>
+                    <div style={{ background: `${colors[i]}06`, borderRadius: 10, padding: 14, border: `1px solid ${colors[i]}12` }}>
+                      <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1, color: colors[i], marginBottom: 6 }}>Why it matters</div>
+                      <p style={{ fontSize: 13, color: "#374151", lineHeight: 1.6 }}>{oq.why}</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+              <span style={{ color: "var(--gl)", fontSize: 16, transform: expanded === i ? "rotate(180deg)" : "none", transition: "transform .3s", flexShrink: 0, marginTop: 4 }}>{"\u25BE"}</span>
+            </div>
+          </div>
+        </FadeIn>
+      ))}
+    </div>
+  );
+}
+
 export default function App() {
   const S = { padding: "72px 48px", maxWidth: 1100, margin: "0 auto" };
   const ey = (t) => <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 2.5, color: "var(--al)", marginBottom: 8 }}>{t}</div>;
@@ -467,6 +546,14 @@ export default function App() {
         <FadeIn delay={150}>{sb("Seven tools chained into an integrated DD pipeline. Click any tool to explore.")}</FadeIn>
         <FadeIn delay={250}><ToolsSection /></FadeIn>
         <FadeIn delay={350} style={{ marginTop: 32 }}><Pipeline /></FadeIn>
+      </section>
+
+      {divider}
+      <section id="shift" style={S}>
+        <FadeIn>{ey("Technical Understanding")}</FadeIn>
+        <FadeIn delay={100}>{hd("The Technical Shift")}</FadeIn>
+        <FadeIn delay={150}>{sb("Three structural forces reshaping where value accrues in the AI stack.")}</FadeIn>
+        <TechnicalShift />
       </section>
 
       {divider}
@@ -539,6 +626,56 @@ export default function App() {
             </div>
           </div>
         </FadeIn>
+
+        <FadeIn delay={200} style={{ marginTop: 36 }}>
+          <div style={{ background: "#fff", borderRadius: 20, padding: 32, border: "1px solid #e5e7eb" }}>
+            <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 2, color: "var(--al)", marginBottom: 6 }}>Evaluation Framework</div>
+            <h3 style={{ fontFamily: "var(--serif)", fontSize: 24, color: "var(--ink)", marginBottom: 20 }}>Seed Winner Criteria</h3>
+            <div style={{ overflowX: "auto" }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
+                <thead>
+                  <tr style={{ borderBottom: "2px solid #e5e7eb" }}>
+                    <th style={{ textAlign: "left", padding: "10px 12px", fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 1, color: "var(--gray)" }}>Criteria</th>
+                    {["Agentmail", "Skyfire", "Wayfound"].map(n => <th key={n} style={{ textAlign: "center", padding: "10px 12px", fontSize: 12, fontWeight: 700, color: "var(--accent)" }}>{n}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    ["Developer demand signal", "GitHub stars, framework integrations, organic adoption", [2, 2, 1]],
+                    ["Genuine infra blindspot", "Not just a feature an incumbent could ship", [3, 3, 2]],
+                    ["Wedge into existing workflows", "Doesn\u2019t require behavior change", [3, 2, 2]],
+                    ["Multi-platform neutrality", "Works across OpenAI, Anthropic, Google, open-source", [3, 3, 3]],
+                    ["Founder-market fit", "Domain expertise, not just AI enthusiasm", [2, 3, 3]],
+                  ].map(([criterion, desc, scores], idx) => (
+                    <tr key={idx} style={{ borderBottom: "1px solid #f1f5f9" }}>
+                      <td style={{ padding: "12px 12px" }}>
+                        <div style={{ fontWeight: 600, color: "var(--ink)", marginBottom: 2 }}>{criterion}</div>
+                        <div style={{ fontSize: 11, color: "var(--gl)" }}>{desc}</div>
+                      </td>
+                      {scores.map((score, si) => (
+                        <td key={si} style={{ textAlign: "center", padding: "12px 8px" }}>
+                          <div style={{ display: "flex", justifyContent: "center", gap: 3 }}>
+                            {[1, 2, 3].map(dot => (
+                              <div key={dot} style={{ width: 10, height: 10, borderRadius: "50%", background: dot <= score ? ["#2563eb", "#0a8754", "#7c3aed"][si] : "#e5e7eb", transition: "all .3s" }} />
+                            ))}
+                          </div>
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                  <tr style={{ borderTop: "2px solid #e5e7eb" }}>
+                    <td style={{ padding: "12px 12px", fontWeight: 700, color: "var(--ink)" }}>Total</td>
+                    {[13, 13, 11].map((total, ti) => (
+                      <td key={ti} style={{ textAlign: "center", padding: "12px 8px" }}>
+                        <span style={{ fontFamily: "var(--mono)", fontSize: 18, fontWeight: 700, color: ["#2563eb", "#0a8754", "#7c3aed"][ti] }}>{total}<span style={{ fontSize: 11, color: "var(--gl)" }}>/15</span></span>
+                      </td>
+                    ))}
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </FadeIn>
       </section>
 
       {divider}
@@ -581,6 +718,14 @@ export default function App() {
       </section>
 
       {divider}
+      <section id="questions" style={S}>
+        <FadeIn>{ey("Due Diligence")}</FadeIn>
+        <FadeIn delay={100}>{hd("What We Don\u2019t Know Yet")}</FadeIn>
+        <FadeIn delay={150}>{sb("Five open questions that would sharpen conviction. Click each to see who to ask and why it matters.")}</FadeIn>
+        <OpenQuestionsSection />
+      </section>
+
+      {divider}
       <section id="appendix" style={S}>
         <FadeIn>{ey("Appendix \u2014 AI Workflow")}</FadeIn>
         <FadeIn delay={100}>{hd("Research Methodology")}</FadeIn>
@@ -598,6 +743,20 @@ export default function App() {
                 <div key={t} style={{ fontSize: 13, color: "#374151", lineHeight: 1.7, paddingLeft: 16, position: "relative", marginBottom: 4 }}><span style={{ position: "absolute", left: 0, color: "#dc2626" }}>{"\u2192"}</span>{t}</div>
               ))}
             </div>
+          </div>
+        </FadeIn>
+        <FadeIn delay={250} style={{ marginTop: 24 }}>
+          <div style={{ background: "linear-gradient(135deg,#0f172a,#1e293b)", borderRadius: 16, padding: 28, color: "#fff" }}>
+            <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: 2, color: "#60a5fa", marginBottom: 10 }}>Built, Not Just Analyzed</div>
+            {[
+              "This website was vibecoded and deployed as the assessment deliverable itself",
+              "PIVT (pivt.dev) \u2014 AI-powered M&A disbursement platform, built with Claude Code",
+              "The best way to evaluate AI infrastructure is to be a power user of it",
+            ].map((item, i) => (
+              <div key={i} style={{ fontSize: 14, color: "rgba(255,255,255,.85)", lineHeight: 1.8, paddingLeft: 20, position: "relative", marginBottom: 6 }}>
+                <span style={{ position: "absolute", left: 0, color: "#60a5fa", fontWeight: 700 }}>{"\u2192"}</span>{item}
+              </div>
+            ))}
           </div>
         </FadeIn>
         <FadeIn delay={300}>
